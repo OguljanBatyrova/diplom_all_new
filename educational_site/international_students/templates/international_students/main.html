@@ -1,0 +1,410 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная страница</title>
+    <link rel="stylesheet" href="{%static 'international_students/css/main.css'%}">
+</head>
+
+<body>
+<!-- Главный блок -->
+<div class="main1">
+    <div class="mainTop">
+        <div class="mainMain1">
+            <img src="{% static 'international_students/img/logo2.png' %}" alt="Лого университета">
+            <pre>Волгоградский государственный
+технический университет</pre>
+        </div>
+        <div class="main2">
+            <ul>
+                <li><img src="{% static 'international_students/img/ИконкаУнивыерситета.png' %}"><a href="">Об
+                    университете</a></li>
+                <li><img src="{% static 'international_students/img/ИконкаПоддержка.png' %}"><a href="#supports">Поддержка</a>
+                </li>
+                <li><img src="{% static 'international_students/img/ИконкаНовости.png' %}"><a href="#news">Новости</a>
+                </li>
+                <li><img src="{% static 'international_students/img/ИконкаИнформации.png' %}"><a href="#information">Полезные
+                    информации</a></li>
+                <li><img src="{% static 'international_students/img/ИконкаКонтакты.png' %}"><a
+                        href="#contacts">Контакты</a></li>
+            </ul>
+        </div>
+
+        <div class="mainMain2">
+            <ul>
+                <li><a href="{% url 'login' %}">Личный кабинет</a></li>
+            </ul>
+        </div>
+
+        <!-- Бургер-меню - справа -->
+        <div class="burger-menu" id="burgerMenu">
+            <div class="burger-icon" id="burgerIcon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <button class="close-btn" id="closeBtn">&times</button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="#"> Об университете</a>
+            <a href="#supports">Поддержка</a>
+            <a href="#news">Новости</a>
+            <a href="#information">Полезные информации</a>
+            <a href="#contacts">Контакты</a>
+            <a href="{% url 'profile' %}" class="mobile-profile">Профиль студентов</a>
+        </div>
+    </div>
+
+    <!-- Текст приветствия -->
+    <div class="main3">
+        <h1>Добро пожаловать в ВолгГТУ</h1>
+        <pre>Мы помогаем иностранным студентам адаптироваться к себе и жизни в России.
+Получить всю необходимую информацию и поддержку в одном месте.</pre>
+        <div class="button-group">
+            <button type="button" class="btn1">Поступить в ВолгГТУ</button>
+            <button type="button" class="btn2">Узнать больше</button>
+        </div>
+    </div>
+</div>
+<!-- Первые шаги в университете -->
+<div class="main4" id="supports">
+    <h1>Ваши первые шаги в ВолгГТУ</h1>
+    <hr>
+    <div class="container1">
+        <div class="text1">
+            <img src="{% static 'international_students/img/ИконкаИнформации.png' %}">
+            <a href="">
+                <h2>Порядок действий после зачисления в ВолгГТУ</h2>
+            </a>
+            <p>Правила постановки на миграционный учёт, порядок оформления и продления виз, необходимые документы.
+            </p>
+        </div>
+        <div class="text1">
+            <img src="{% static 'international_students/img/ИконкаИнформации.png' %}">
+            <a href="{% url 'employees' %}">
+                <h2>Сотрудники, сопровождающие иностранных студентов основных факультетов</h2>
+            </a>
+            <p>Сотрудники отдела сопровождают иностранных студентов на всех этапах обучения: помогают с оформлением
+                документов, оперативно решают вопросы с деканатами и следят за академическими успехами.</p>
+        </div>
+        <div class="text1">
+            <img src="{% static 'international_students/img/ИконкаИнформации.png' %}">
+            <a href="{% url 'entry_rules' %}">
+                <h2>Наши филиалы и корпуса</h2>
+            </a>
+            <p>Схема расположения корпусов и филиалов университета</p>
+        </div>
+    </div>
+</div>
+
+
+<!-- Последние новости -->
+<div class="main5" id="news">
+    <h1>Последние новости</h1>
+    <hr>
+    <div class="container2">
+        <div class="mainText1">
+            <div class="text2">
+                <a href="https://welcome.vstu.ru/">
+                    <h2>20 июня стартует приём документов в ВолгГТУ!</h2>
+                </a>
+                <img src="{% static 'international_students/img/приемная_комиссия.png' %}" alt="Приём документов">
+            </div>
+            <p>С 20 июня 2026 года ВолгГТУ начинает приём документов от абитуриентов. Подать заявление можно лично в
+                приёмной комиссии (пр. им. Ленина, 28, ауд. 112.) или через суперсервис <a
+                        href="https://www.gosuslugi.ru/vuzonline">"Поступление в вуз онлайн."</a>
+                <br>
+                E-mail: prk@vstu.ru. - официальная почта приёмной комиссии.<br>
+                E-mail: prk-doc@vstu.ru. - официальная почта приёмной комиссии для подтверждения статуса и проверки.
+                документов из заявлений, подаваемых дистанционно.<br>
+                Тел.: (8442) 23-22-92.
+            </p>
+        </div>
+        <div class="mainText1">
+            <div class="text2">
+                <a href="https://www.vstu.ru/obrazovanie/perepodgotovka/obrazovatelnye-tsentry/avtoshkola/">
+                    <h2>Автошкола ВолгГТУ объявляет набор новой группы!</h2>
+                </a>
+                <img src="{% static 'international_students/img/автошкола.jpg' %}">
+            </div>
+            <p>Автошкола ВолгГТУ начинает набор студентов в новую
+                группу. По всем вопросам обращайтесь в аудиторию ЛК(Лабораторный корпус ВолгГту)-311.<br> Телефон
+                для
+                справок: +7-904-758-73-32.</p>
+        </div>
+        >
+        <div class="mainText1">
+            <div class="text2">
+                <a
+                        href="https://www.vstu.ru/university/press-center/news/universitetskaya_zhizn/v_volggtu_startoval_kh_mezhdunarodnyy_festival_russkoy_rechi_berega_/">
+                    <h2>Фестиваль «Берега» объединил студентов из 15 стран!</h2>
+                </a>
+                <img src="{% static 'international_students/img/берега.jpg' %}">
+            </div>
+            <p>В ВолгГТУ прошёл ежегодный фестиваль национальных культур «Берега». Студенты из Туркменистана,
+                Узбекистана, Индии, Китая, Египта и других стран представили свои традиции, танцы и кухню.
+                Мероприятие посетило более 500 человек!</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- Полезные информации -->
+<div class="main6" id="information">
+    <h1>Полезные информации</h1>
+    <hr>
+    <div class="container3">
+        <div class="mainText2">
+            <div class="text3">
+                <img src="{% static 'international_students/img/migration.png' %}">
+                <a href="">
+                    <h2>Законы и правила для иностранных студентов </h2>
+                </a>
+
+            </div>
+            <p>Все необходимые законы, которые должен знать иностранный гражданин.
+            </p>
+            <button type="button">Читать далее</button>
+        </div>
+        <div class="mainText2">
+            <div class="text3">
+                <img src="{% static 'international_students/img/медосмотр.jpeg' %}">
+                <a href="{% url 'medical_examination' %}">
+                    <h2>Медицинское обеспечение</h2>
+                </a>
+
+            </div>
+            <p> Требования к медицинскому обследованию, список медицинских учреждений, порядок получения медицинской
+                помощи.</p>
+            <button type="button">Читать далее</button>
+        </div>
+        <div class="mainText2">
+            <div class="text3">
+                <img src="{% static 'international_students/img/общежитие.jpg' %}">
+                <a href="{% url 'dormitory' %}">
+                    <h2>Проживание и общежития</h2>
+                </a>
+
+            </div>
+            <p>Информация о размещении в общежитиях, правила проживания, важные адреса и контакты.</p>
+            <button type="button">Читать далее</button>
+        </div>
+        <div class="mainText2">
+            <div class="text3">
+                <img src="{% static 'international_students/img/внеучебнаяДность.jpg' %}">
+                <a href="">
+                    <h2>Внеучебная деятельность</h2>
+                </a>
+
+            </div>
+            <p>Волонтерские программы, экскурсии, спортивные мероприятия и другие активности для студентов.</p>
+            <button type="button">Читать далее</button>
+        </div>
+        <div class="mainText2">
+            <div class="text3">
+                <img src="{% static 'international_students/img/adress2.png' %}">
+                <a href="">
+                    <h2>Все необходимые <br>адреса</h2>
+                </a>
+            </div>
+            <p>Адреса и контакты деканатов, кампусов, медицинских центров, миграционных служб и других важных
+                учреждений.</p>
+            <button type="button">Читать далее</button>
+        </div>
+        <div class="mainText2">
+            <div class="text3">
+                <img src="{% static 'international_students/img/мошенники.jpg' %}">
+                <a href="{% url 'important_Information' %}">
+                    <h2>Не верьте мошенникам! Будьте бдительны!</h2>
+                </a>
+
+            </div>
+            <p>Чтобы не стать жертвой мошенников, важно быть осторожным и внимательным!</p>
+            <button type="button">Читать далее</button>
+        </div>
+    </div>
+</div>
+
+<!-- Статистика иностранных студентов -->
+<div class="main7">
+    <div class="statistics">
+        <h1>Статистика иностранных студентов</h1>
+        <hr>
+        <p>Динамика численности иностранных студентов в ВолгГТУ за последние годы</p>
+    </div>
+    <section class="statistic">
+        <div class="statisticClass1">
+            <div class="statisticNumber1">2876+</div>
+            <h2 class="setion1_h1">Инсотранных студентов</h2>
+            <p>обучаются в ВолгГТУ в настоящее время. </p>
+        </div>
+
+        <div class="statisticClass2">
+            <div class="statisticNumber2">56+</div>
+            <h2 class="setion2_h1">Стран мира</h2>
+            <p>представлены среди студентов уиверситета.</p>
+        </div>
+        <div class="statisticClass3">
+            <div class="statisticNumber3">+8%</div>
+            <h2 class="setion3_h1">Рост за год</h2>
+            <p>увелечение числа иностранных студентов за последний год.</p>
+        </div>
+
+    </section>
+</div>
+
+
+<!-- Свяжитесь с нами -->
+<h1 class="question" id="contacts">Cвяжитесь с нами</h1>
+<hr>
+<div class="InformationAndForm">
+    <div class="UniversityInformation">
+        <h4 class="contactInformation">Контактная информация</h4>
+        <h4 class="AddresTelephoneEmail">Адрес:</h4>
+        <p>Волгоград, пр-т им. В. И. Ленина, 28</p>
+        <h4 class="AddresTelephoneEmail">Телефон:</h4>
+        <p>+7 (8442) 23-22-92</p>
+        <h4 class="AddresTelephoneEmail">Email:</h4>
+        <p>rector@vstu.ru</p>
+        <h4 class="AddresTelephoneEmail">Режим работы:</h4>
+        <p>Пн-Чт, 8:30-17:15. Пт, 8:30-16:00. Перерыв с 12:30 до 13:00</p>
+    </div>
+
+    <div class="FormInformation">
+        {% if user.is_authenticated %}
+        <form method="post" action="{% url 'send_message' %}">
+            {% csrf_token %}
+            <p>
+                <label for="id_employee">Кому хотите обратиться *</label>
+                <select name="employee_id" id="id_employee" required>
+                    <option value="" selected disabled>Выберите сотрудника</option>
+                    {% for emp in employees %}
+                    <option value="{{ emp.id }}">{{ emp.full_name }} - {{ emp.position }}</option>
+                    {% endfor %}
+                </select>
+            </p>
+
+            <p>
+                <label for="id_theme">Тема обращения *</label>
+                <select name="theme" id="id_theme" required>
+                    <option value="" selected disabled>Выберите тему</option>
+                    <option value="visa">Визовые вопросы</option>
+                    <option value="migration">Миграционный учёт</option>
+                    <option value="medical">Медицинское обслуживание</option>
+                    <option value="study">Учебный процесс</option>
+                    <option value="dormitory">Проживание</option>
+                    <option value="other">Другое</option>
+                </select>
+            </p>
+
+            <p>
+                <label for="id_message">Сообщение</label>
+                <textarea name="message" id="id_message" rows="5" placeholder="Опишите ваш вопрос..."
+                          required></textarea>
+            </p>
+
+            <div class="form-button-container">
+                <button type="submit">Отправить сообщение</button>
+            </div>
+        </form>
+        {% else %}
+        <div style="text-align: center; padding: 40px;">
+            <p>Чтобы отправить сообщение сотруднику деканата, необходимо
+                зарегистрироваться</p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <a href="{% url 'login' %}"
+                   style="background: #1a73e8; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">Войти</a>
+                <a href="{% url 'register' %}"
+                   style="background: #34a853; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">Зарегистрироваться</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+<!-- КАРТА УНИВЕРСИТЕТА  -->
+<div class="fullscreen-map">
+    <div class="map-title">
+        <h2>Расположение университета</h2>
+        <hr>
+    </div>
+    <div class="map-container">
+        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A5d6f0cbe45d50edfb357da6e22d27fa2c207048a8b4fd59ad243340ca8b9deb9&amp;source=constructor"
+                width="100%" height="500" frameborder="0"></iframe>
+    </div>
+</div>
+<!-- Нижняя часть -->
+<div class="theLowerPart">
+    <div>
+        <h2 class="theLowerPartTegP">ВолгГТУ</h2>
+        <ul class="theLowerPartUL1">
+            <li><a href="https://www.vstu.ru/university/">Об университете</a></li>
+            <li><a href="https://welcome.vstu.ru/">Приемная комиссия вуза</a></li>
+            <li><a href="https://www.volggtu.ru/">Факультеты</a></li>
+            <li><a href="https://www.vstu.ru/">Новости</a></li>
+        </ul>
+    </div>
+
+    <div>
+        <h2 class="theLowerPartTegP">Для студентов</h2>
+        <ul class="theLowerPartUL2">
+            <li><a href="https://www.vstu.ru/student/raspisaniya/">Расписание</a></li>
+            <li><a href="http://library.vstu.ru/">Электронная библиотека</a></li>
+            <li><a href="https://eos2.vstu.ru/">Электронная информационно-образовательная среда</a></li>
+            <li><a href="https://www.vstu.ru/student/reyting-studenta/">Рейтинг студента</a></li>
+        </ul>
+    </div>
+
+    <div>
+        <h2 class="theLowerPartTegP">Важные информации</h2>
+        <ul class="theLowerPartUL1">
+            <li><a href="https://pushkininstitute.ru/">Олимпиады</a></li>
+            <li><a href="https://www.vstu.ru/sveden/struct/">Cправочник телефонов ВолгГТУ</a></li>
+            <li><a
+                    href="https://www.vstu.ru/university/fakultety-i-kafedry/fakultet-podgotovki-inostrannykh-spetsialistov/otdel-migratsionnogo-ucheta/">Отдел
+                миграционного учета </a></li>
+            <li><a href="https://2gis.ru/volgograd/geo/4644972770893975">Карта университета</a></li>
+        </ul>
+    </div>
+</div>
+
+</body>
+<script>
+    const burgerIcon = document.getElementById('burgerIcon');
+    const mobileNav = document.getElementById('mobileNav');
+    const closeBtn = document.getElementById('closeBtn');
+
+    burgerIcon.addEventListener('click', function () {
+        mobileNav.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    });
+
+    function closeMenu() {
+        mobileNav.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    closeBtn.addEventListener('click', closeMenu);
+
+    document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('click', function (event) {
+        if (mobileNav.classList.contains('open')) {
+            if (!mobileNav.contains(event.target) && !burgerIcon.contains(event.target)) {
+                closeMenu();
+            }
+        }
+    });
+</script>
+
+</html>

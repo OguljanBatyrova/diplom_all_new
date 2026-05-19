@@ -1,0 +1,464 @@
+* {
+    box-sizing: border-box;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+body {
+    background: #ffffff;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Блок с важной информацией для иностранцев */
+.all_Information h1,
+.rules-section h1 {
+    font-size: 1.9rem;
+    color: #a82313;
+    margin-top: 8px;
+    background: #fff2f0;
+    text-align: center;
+    border-radius: 50px;
+    padding: 8px 16px;
+}
+
+.all_Information h2 {
+    font-size: 1.9rem;
+    margin-top: 8px;
+    text-align: center;
+    border-radius: 50px;
+}
+
+.all_Information p {
+    margin: 8px;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: #1e2a2f;
+    background: #fef9e6;
+    padding: 20px 18px;
+    border-radius: 18px;
+    font-weight: 500;
+}
+
+.all_Information ol {
+    column-gap: 40px;
+    font-size: 1.5rem;
+    columns: 1;
+    padding-left: 30px;
+}
+
+.all_Information li {
+    margin: 6px 0;
+}
+
+/* Общежитие ВолгГТУ*/
+.dormitories {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.dormitories h1 {
+    font-size: 1.9rem;
+    border-radius: 60px;
+    display: inline-block;
+    background: #fff2f0;
+    padding: 8px 24px;
+}
+
+.dormitory_card {
+    padding: 24px;
+}
+
+.dormitory_card>h1 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #a82313;
+    display: inline-block;
+}
+
+.dormitory_content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.dormitory_img {
+    display: flex;
+    height: 100%;
+}
+
+.dormitory_img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.dormitory_text {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    order: 2;
+}
+
+.info_block {
+    padding: 18px 22px;
+    background: #fefaf7;
+    border-radius: 12px;
+}
+
+.info_item {
+    margin: 14px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.05rem;
+    flex-wrap: wrap;
+    border-bottom: 1px dashed gray;
+}
+
+.info_item a {
+    color: #1e2a2f;
+    text-decoration: none;
+}
+
+.info_item strong {
+    color: #a82313;
+    min-width: 140px;
+}
+
+.additional_info {
+    margin-top: 18px;
+    padding: 12px 18px;
+    background: #e8f0fe;
+    border-radius: 14px;
+    font-size: 1.2rem;
+}
+
+iframe {
+
+    width: 100%;
+    height: 250px;
+}
+
+
+/* Все правила */
+.rules-wrapper {
+    margin: 50px 0 40px;
+    background: #ffffff;
+    border-radius: 32px;
+    border: 2px solid #f0e2da;
+}
+
+.rules-header h3 {
+    margin: 0;
+    font-size: 2rem;
+    text-align: center;
+}
+
+.rules-content {
+    padding: 20px 30px 30px;
+    background: #fefaf7;
+}
+
+.rule-block {
+    background: white;
+    border-radius: 24px;
+    padding: 18px 25px;
+    margin-bottom: 28px;
+}
+
+.rule-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #a82313;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+
+}
+
+.rule-text {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.rule-list {
+    margin: 12px 0 0 25px;
+    padding-left: 5px;
+}
+
+.rule-list li {
+    margin: 10px 0;
+    font-size: 1.2rem;
+    line-height: 1.45;
+}
+
+/* Файлы для скачивания  */
+.allFiles {
+    background: #f8f4ef;
+    padding: 12px 20px;
+    margin: 20px 10px;
+    border-radius: 30px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.allFiles p {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.allFiles a {
+    background: #a82313;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: bold;
+
+}
+
+/*  АДАПТАЦИЯ ДЛЯ 854px (планшеты горизонтально) */
+@media (max-width: 900px) and (min-width: 800px) {
+    .dormitory_content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .dormitory_img {
+        order: 1;
+        min-height: 300px;
+    }
+
+    .dormitory_img img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .dormitory_text {
+        order: 2;
+    }
+
+    iframe {
+        width: 100%;
+        height: 300px;
+    }
+
+    .info_item {
+        font-size: 1rem;
+    }
+
+    .info_item strong {
+        min-width: 130px;
+    }
+}
+
+
+/* Планшеты (900px) */
+@media (max-width: 900px) {
+    .dormitory_content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .dormitory_img {
+        order: 1;
+        min-height: 250px;
+    }
+
+    .dormitory_img img {
+        width: 100%;
+        height: auto;
+        max-height: 350px;
+        object-fit: cover;
+    }
+}
+
+
+
+/* Телефоны (до 550px) */
+@media (max-width: 550px) {
+    body {
+        padding: 16px;
+    }
+
+    .dormitory_card {
+        padding: 16px;
+    }
+
+    .dormitory_card>h1 {
+        font-size: 1.5rem;
+    }
+
+    .dormitories h1 {
+        font-size: 1.6rem;
+        padding: 6px 16px;
+    }
+
+    .all_Information h1 {
+        font-size: 1.4rem;
+        margin: 12px;
+        padding: 8px 12px;
+    }
+
+    .dormitory_img {
+        min-height: 200px;
+    }
+
+    .dormitory_img img {
+        height: 200px;
+    }
+
+    .info_item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .info_item strong {
+        min-width: auto;
+    }
+
+    .rules-content {
+        padding: 16px;
+    }
+
+    .rule-block {
+        padding: 16px;
+    }
+
+    .allFiles {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    iframe {
+        height: 200px;
+    }
+}
+
+/* Очень маленькие телефоны (до 400px) */
+@media (max-width: 400px) {
+    body {
+        padding: 12px;
+    }
+
+    .dormitory_card {
+        padding: 12px;
+    }
+
+    .dormitory_card>h1 {
+        font-size: 1.3rem;
+    }
+
+    .dormitories h1 {
+        font-size: 1.4rem;
+    }
+
+    .all_Information h1 {
+        font-size: 1.2rem;
+    }
+
+    .all_Information p {
+        font-size: 0.95rem;
+        padding: 12px;
+    }
+
+    .dormitory_img {
+        min-height: 180px;
+    }
+
+    .dormitory_img img {
+        height: 180px;
+    }
+
+    .info_block {
+        padding: 12px;
+    }
+
+    .info_item span,
+    .info_item a {
+        font-size: 0.9rem;
+    }
+
+    .additional_info {
+        font-size: 0.95rem;
+    }
+
+    .rule-title {
+        font-size: 1.2rem;
+    }
+
+    .rule-text {
+        font-size: 0.9rem;
+    }
+
+    .allFiles p {
+        font-size: 0.95rem;
+    }
+
+    .allFiles a {
+        padding: 6px 15px;
+        font-size: 0.9rem;
+    }
+
+    iframe {
+        height: 180px;
+    }
+}
+
+/* iPhone SE и подобные (до 360px) */
+@media (max-width: 360px) {
+    body {
+        padding: 8px;
+    }
+
+    .dormitories h1 {
+        font-size: 1.2rem;
+    }
+
+    .all_Information h1 {
+        font-size: 1rem;
+    }
+
+    .all_Information p {
+        font-size: 0.85rem;
+    }
+
+    .dormitory_img {
+        min-height: 150px;
+    }
+
+    .dormitory_img img {
+        height: 150px;
+    }
+
+    .info_item strong {
+        font-size: 0.8rem;
+    }
+
+    .info_item span,
+    .info_item a {
+        font-size: 0.8rem;
+    }
+
+    .rule-title {
+        font-size: 1rem;
+    }
+
+    .rule-text,
+    .rule-list li {
+        font-size: 0.8rem;
+    }
+
+    iframe {
+        height: 150px;
+    }
+}

@@ -1,0 +1,343 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сотрудники иностранного деканата</title>
+    <link rel="stylesheet" href="{% static 'international_students/css/dormitory.css' %}">
+</head>
+
+<body>
+<!-- Блок с важной информацией для иностранцев -->
+<div class="all_Information">
+    <h1>Важно: иностранным студентам и абитуриентам!</h1>
+    <p>
+        Иностранные граждане (лица без гражданства) (далее - иностранные студенты), въехавшие в РФ на учебу впервые,
+        и впоследствии при любом пересечении границы РФ, обязаны в течение 24 часов предъявить сотрудникам отдела
+        учета и регистрации ФПИС ВолгГТУ (каб. 526, общ. 1) документ, удостоверяющий личность и гражд (паспорт или
+        вид на жительство) и миграционную карту для постановки на миграционный учет, договор найма жилого помещения
+        (если студент проживает в общежитии).
+        Постоянно или временно проживающий в Российской Федерации иностранный студент должен быть зарегистрирован по
+        месту жительства.
+    </p>
+</div>
+<div class="all_Information">
+    <h1>Важно: не принимаются регистрации по следующим адресам:</h1>
+    <ol start="1">
+        <li>Грибанова, 6 кв.1</li>
+        <li>Дарвина,22</li>
+        <li>Коганова,35А</li>
+        <li>Курская,35</li>
+        <li>Профсоюзная,17/1</li>
+        <li>Савицкого,40</li>
+        <li>Янки Купалы,35</li>
+    </ol>
+</div>
+<div class="all_Information">
+    <h1>Места в общежитиях предоставляются всем иногородним студентам очной формы обучения.<br> В общежитиях №3 и 4
+        имеются комнаты для проживания студенческих семей.</h1>
+    <h2>Волгоградский государственный технический университет имеет 7 общежитий на 3321 места, которые объединены в
+        студенческий городок.
+        <br>Факультеты и общежития ВолгГТУ и ИАиС
+    </h2>
+
+    <ol start="1">
+        <li>Общежитие №1 - ФПИС</li>
+        <li>Общежитие №2 - ФАСТиВ</li>
+        <li>Общежитие №3 - ФТПП, ФАТ</li>
+        <li>Общежитие №4 - ХТФ, ФЭиВТ, ФЭУ, ФТКМ</li>
+        <li>Общежитие ИАиС №1</li>
+        <li>Общежитие ИАиС №2</li>
+        <li>Общежитие ИАиС №3</li>
+    </ol>
+</div>
+<div class="all_Information">
+    <h1>Для регистрации в общежитии необходимо:</h1>
+    <ol start="1">
+        <li>Заполнить заявление предоставления (продления) регистрации в общежитии</li>
+        <li>Заполнить в трех экземплярах договор найма жилого помещения в студенческом общежитии ВолгГТУ</li>
+        <li>Заверить заявление у коменданта (номер комнаты, оплата проживания)</li>
+        <li>Договора, подписанные дирекцией студенческого городка, и заявление предоставить в профком студентов для
+            получения ордена.
+        </li>
+    </ol>
+</div>
+
+<!-- Общежитие ВолгГТУ (основная информация) -->
+<div class="dormitories">
+    <h1>Общежития ВолгГТУ</h1>
+</div>
+
+<div class="all_dormitories">
+    <div class="dormitory_card">
+        <h1>Общежитие №1</h1>
+        <div class="dormitory_content">
+            <div class="dormitory_img">
+                <img src="{% static 'international_students/img/obs1_Volggtu.png' %}" alt="Общежитие ВолгГТУ №1">
+            </div>
+            <div class="dormitory_text">
+                <div class="info_block">
+                    <div class="info_item"><strong>Адрес:</strong><span>г. Волгоград, ул. Советская, 35</span></div>
+                    <div class="info_item"><strong>Район:</strong><span>Центральный</span></div>
+                    <div class="info_item"><strong>Телефон:</strong><a href="tel:+7(8442)-24-84-04">+7(8442)24-84-04</a>
+                    </div>
+                    <div class="info_item"><strong>Факультеты:</strong><span>ФПИС</span></div>
+                    <div class="info_item"><strong>Комендант:</strong><span>Иванова Елена Петровна (приём: пн-пт 09:00-17:00, каб. 101)</span>
+                    </div>
+                    <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A402f2eb7251011b5d7b8e939dcc9bf7be79e373ea8dfdaed9e3c9500b914b6b5&amp;source=constructor"
+                            width="500" height="500" frameborder="0"></iframe>
+                </div>
+
+                <div class="additional_info"><strong>Дополнительно:</strong> Рядом остановки общественного транспорта,
+                    столовая, магазины, аптека.
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="dormitory_card">
+        <h1>Общежитие №2</h1>
+        <div class="dormitory_content">
+            <div class="dormitory_img">
+                <img src="{% static 'international_students/img/obs_volggtu_2.jpg' %}" alt="Общежитие ВолгГТУ №2">
+            </div>
+            <div class="dormitory_text">
+                <div class="info_block">
+                    <div class="info_item"><strong>Адрес:</strong><span>г. Волгоград, пр. Ленина, 50</span></div>
+                    <div class="info_item"><strong>Район:</strong><span>Центральный</span></div>
+                    <div class="info_item"><strong>Телефон:</strong><a href="tel:+7(8442)-23-58-00">+7(8442)23-58-00</a>
+                    </div>
+                    <div class="info_item"><strong>Факультеты:</strong><span>ФАСТИВ</span></div>
+                    <div class="info_item"><strong>Транспорт(остановка улица 7-й Гвардейской):</strong><span>Автобусы: 2, 15, 22, 35; Троллейбус: 8а, 9, 10, 10а, 15а; Маршрутки:3с, 4, 23а, 98, 123, 138т, 152т, 160, 174, 246, 260</span>
+                    </div>
+                    <div class="info_item"><strong>Комендант:</strong><span>Павлова Марина Михайловна (пн-пт 09:00-18:00)</span>
+                    </div>
+                    <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A901c03bd7faf155d1a0a0552abb4bc12bc7beaefd5ab404e81a35713c9ba941a&amp;source=constructor"
+                            width="500" height="500" frameborder="0"></iframe>
+                </div>
+                <div class="additional_info"><strong>Дополнительно:</strong> Рядом остановки общественного транспорта,
+                    столовая, магазины, аптека, медицинский центр.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dormitory_card">
+        <h1>Общежитие №3</h1>
+        <div class="dormitory_content">
+            <div class="dormitory_img">
+                <img src="{% static 'international_students/img/obs_volggtu_3.jpg' %}" alt="Общежитие ВолгГТУ №3">
+            </div>
+            <div class="dormitory_text">
+                <div class="info_block">
+                    <div class="info_item"><strong>Адрес:</strong><span>г. Волгоград, ул. Рокоссовского, 52а</span>
+                    </div>
+                    <div class="info_item"><strong>Район:</strong><span>Центральный</span></div>
+                    <div class="info_item"><strong>Телефон:</strong><a href="tel:+7(8442)-37-95-03">+7(8442)37-95-03</a>
+                    </div>
+                    <div class="info_item"><strong>Факультеты:</strong><span>ФАТ,ФТПП</span></div>
+                    <div class="info_item"><strong>Транспорт(остановка улица Хиросимы):</strong><span>Автобусы: 35; Маршрутки:98,4</span>
+                    </div>
+                    <div class="info_item">
+                        <strong>Комендант:</strong><span>Пистол Алена Анатольевна (пн-пт 09:00-17:00)</span></div>
+                    <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A7658ecff416bcd7a7a5d61a5c5b8206b5a1a454f96c9d300c10fa328a2665aa2&amp;source=constructor"
+                            width="500" height="500" frameborder="0"></iframe>
+                </div>
+                <div class="additional_info"><strong>Дополнительно:</strong> Рядом остановки, столовая, магазины,
+                    аптека. Есть комнаты для студенческих семей, кухня на этаже, прачечная.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dormitory_card">
+        <h1>Общежитие №4</h1>
+        <div class="dormitory_content">
+            <div class="dormitory_img">
+                <img src="{% static 'international_students/img/obs_volggtu_4.jpg' %}" alt="Общежитие ВолгГТУ №4">
+            </div>
+            <div class="dormitory_text">
+                <div class="info_block">
+                    <div class="info_item"><strong>Адрес:</strong><span>г. Волгоград, ул. Рокоссовского, 50</span></div>
+                    <div class="info_item"><strong>Район:</strong><span>Центральный</span></div>
+                    <div class="info_item"><strong>Телефон:</strong><a href="tel:+7(8442)-37-59-10">+7(8442)37-59-10</a>
+                    </div>
+                    <div class="info_item"><strong>Факультеты:</strong><span>ФТКМ(2 БЛОК), ФЭИВТ(3-4 блок), ХТФ(5-6 блок), ФЭУ(5-6 блок)</span>
+                    </div>
+                    <div class="info_item"><strong>Транспорт(остановка улица Хиросимы):</strong><span>Автобусы: 35; Маршрутки:98,4</span>
+                    </div>
+                    <div class="info_item"><strong>Комендант:</strong><span>Кривенко Наталья Владимировна (пн-пт 09:00-17:00)</span>
+                    </div>
+                    <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A11ca97779ed0ac50c621d9b9812b080178992f6de02f363f0de9b43de8b320e8&amp;source=constructor"
+                            width="500" height="500" frameborder="0"></iframe>
+                </div>
+                <div class="additional_info"><strong>Дополнительно:</strong> Рядом остановки, столовая, магазины,
+                    аптека. Комнаты для семей, кухня на этаже, прачечная.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Общежития ИАИС -->
+<div class="dormitories">
+    <h1>Общежития ИАИС</h1>
+</div>
+<div class="all_dormitories">
+    <div class="dormitory_card">
+        <h1>Общежитие №1</h1>
+        <div class="dormitory_content">
+            <div class="dormitory_img"><img src="{% static 'international_students/img/общежитие 1Иаис.png' %}"
+                                            alt="Общежитие ВолгГТУ №1"></div>
+            <div class="dormitory_text">
+                <div class="info_block">
+                    <div class="info_item">
+                        <strong>Адрес:</strong><span>г. Волгоград, Ул. Рабочее - Крестьянская, 21</span></div>
+                    <div class="info_item"><strong>Район:</strong><span>Ворошиловский</span></div>
+                    <div class="info_item"><strong>Телефон:</strong><a href="tel:+7(8442)-96-99-39">+7(8442)96-99-39</a>
+                    </div>
+                    <div class="info_item"><strong>Заведующая общежитием:</strong><span>Шварева Татьяна Валентиновна (приём: пн-пт 09:00-17:00, каб. 101)</span>
+                    </div>
+                    <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A58c94e935fd96c132662e108e91771937942f210c6572c1ff7d148caa28b9634&amp;source=constructor"
+                            width="500" height="500" frameborder="0"></iframe>
+                </div>
+                <div class="additional_info"><strong>Дополнительно:</strong> Рядом остановки, столовая, магазины,
+                    аптека.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dormitory_card">
+        <h1>Общежитие №2</h1>
+        <div class="dormitory_content">
+            <div class="dormitory_img"><img src="{% static 'international_students/img/общежитие 2Иаис.png' %}"
+                                            alt="Общежитие ВолгГТУ №2"></div>
+            <div class="dormitory_text">
+                <div class="info_block">
+                    <div class="info_item"><strong>Адрес:</strong><span>г. Волгоград, Ул. Циолковского, 23</span></div>
+                    <div class="info_item"><strong>Район:</strong><span>Ворошиловский</span></div>
+                    <div class="info_item"><strong>Телефон:</strong><a href="tel:+7(8442)-95-80-11">+7(8442)95-80-11</a>
+                    </div>
+                    <div class="info_item"><strong>Заведующая общежитием:</strong><span>Голованчикова Татьяна Александровна (пн-пт 09:00-18:00)</span>
+                    </div>
+                    <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A3957a1def650d5761ab430d04d331014a41524d4ba25687d22da3d8619359b85&amp;source=constructor"
+                            width="500" height="400" frameborder="0"></iframe>
+                </div>
+                <div class="additional_info"><strong>Дополнительно:</strong> Рядом остановки, столовая, магазины,
+                    аптека, медцентр.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dormitory_card">
+        <h1>Общежитие №3</h1>
+        <div class="dormitory_content">
+            <div class="dormitory_img"><img src="{% static 'international_students/img/общежитие 3 Иаис.png' %}"
+                                            alt="Общежитие ВолгГТУ №3"></div>
+            <div class="dormitory_text">
+                <div class="info_block">
+                    <div class="info_item"><strong>Адрес:</strong><span>г. Волгоград, Ул. Бобруйская, 1</span></div>
+                    <div class="info_item"><strong>Район:</strong><span>Ворошиловский</span></div>
+                    <div class="info_item"><strong>Телефон:</strong><a href="tel:+7(8442)-95-77-92">+7(8442)95-77-92</a>
+                    </div>
+                    <div class="info_item"><strong>Транспорт(остановка Театр Юного Зрителя):</strong><span>Автобусы: 15,55; Маршрутки:50,23a,246,160; Троллейбус 10,8a,15a</span>
+                    </div>
+                    <div class="info_item"><strong>Заведующая общежитием:</strong><span>Науменко Ирина Викторовна (пн-пт 09:00-17:00)</span>
+                    </div>
+                    <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A820c1f238b195f7554c99a9ac84f7b4468e24ad2ee6cbee5550053653497b11d&amp;source=constructor"
+                            width="500" height="500" frameborder="0"></iframe>
+                </div>
+                <div class="additional_info"><strong>Дополнительно:</strong> Рядом остановки, столовая, магазины,
+                    аптека. Комнаты для семей, кухня на этаже, прачечная.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--  ВСЕ ПРАВИЛА -->
+<div class="rules-wrapper">
+    <div class="rules-header">
+        <h1> Правила внутреннего распорядка общежитий ВолгГТУ</h1>
+    </div>
+    <div class="rules-content">
+        <!-- Пропускной режим -->
+        <div class="rule-block">
+            <div class="rule-title">Пропускной режим</div>
+            <div class="rule-text">В общежитиях установлен контрольно-пропускной режим. Студентам, заключившим
+                договор найма, выдаётся <strong>кампусная карта</strong>.
+                Также каждому проживающему выдаётся <strong>пропуск установленного образца</strong> с указанием ФИО,
+                номера общежития и комнаты. Временно проживающим — временный пропуск.
+            </div>
+        </div>
+
+        <!-- Время доступа + гости -->
+        <div class="rule-block">
+            <div class="rule-title">Время доступа и посещения</div>
+            <div class="rule-text"><strong>Постоянный/временный пропуск</strong><br> Вход разрешён с
+                <strong>6:00 до 24:00</strong> (исключения: трудовая деятельность, госпитализация и др. по
+                справкам).
+            </div>
+
+            <div class="rule-text"><strong>Гости</strong><br> При предъявлении документа, удостоверяющего
+                личность и место жительства, с <strong>7:00 до 22:00</strong>. Приглашающий лично встречает
+                гостя на вахте и провожает до выхода.
+            </div>
+            <div class="rule-note">
+                <strong>Ночное время (00:00 – 06:00):</strong> вахтёры осуществляют обход этажей (не менее 4 раз)
+                для проверки пожарной безопасности, исправности водотеплоснабжения, закрытия кранов на кухнях,
+                наличия огнетушителей.
+            </div>
+        </div>
+
+        <!-- Запреты -->
+        <div class="rule-block">
+            <div class="rule-title">Запрещается проживающим</div>
+            <ul class="rule-list">
+                <li>Самовольно переселяться из комнаты в комнату, переносить инвентарь.</li>
+                <li>Производить переделку электропроводки и ремонт электросети.</li>
+                <li>Создавать повышенный шум, вибрацию, нарушающие нормальные условия проживания соседей.</li>
+                <li>Наклеивать объявления на стены жилых комнат и в местах общего пользования (кроме спецстендов).
+                </li>
+                <li>Курить в помещениях общежития.</li>
+            </ul>
+        </div>
+
+        <!-- Вынос имущества -->
+        <div class="rule-block">
+            <div class="rule-title"> Вынос имущества</div>
+            <div class="rule-text">Разрешается только при предъявлении вахтёру <strong>материального
+                пропуска</strong>, который выдаётся комендантом общежития.
+            </div>
+        </div>
+
+        <!-- Ответственность и доп. информация -->
+        <div class="rule-block">
+            <div class="rule-title"> Ответственность и актуальность правил</div>
+            <div class="rule-text">Правила могут дополняться в соответствии с законодательством РФ и внутренними
+                документами университета. В случае нарушения студенты могут быть <strong>лишены права проживания в
+                    общежитии</strong>.
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Файлы для скачивания-->
+{% for pdf in pdf_files %}
+<div class="allFiles">
+    <p>{{ pdf.title }}</p>
+    <a href="{{ pdf.file.url }}" download>Скачать</a>
+</div>
+{% empty %}
+<div class="allFiles">
+    <p>Нет доступных файлов для скачивания</p>
+</div>
+{% endfor %}
+</body>
+
+</html>

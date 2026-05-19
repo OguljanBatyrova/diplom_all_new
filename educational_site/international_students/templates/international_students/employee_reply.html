@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ответ на сообщение</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .card-header {
+            background: #0a2a44;
+            color: white;
+            padding: 20px;
+        }
+        .card-header h2 { font-size: 22px; }
+        .card-body { padding: 25px; }
+        .info-block {
+            background: #f0f7ff;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .info-block p { margin: 5px 0; font-size: 14px; }
+        .message-block {
+            background: #fff8e7;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .message-block p { margin-top: 8px; }
+        label { font-weight: 600; display: block; margin-bottom: 8px; }
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            resize: vertical;
+        }
+        button {
+            margin-top: 15px;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 24px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #1a73e8;
+            text-decoration: none;
+        }
+        hr { margin: 15px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h2> Ответ на сообщение</h2>
+            </div>
+            <div class="card-body">
+                <div class="info-block">
+                    <p><strong> Студент:</strong> {{ message.student.get_full_name|default:message.student.email }}</p>
+                    <p><strong> Email:</strong> {{ message.student.email }}</p>
+                    <p><strong> Группа:</strong> {{ message.student.group_name|default:"Не указана" }}</p>
+                </div>
+
+                <div class="message-block">
+                    <strong>🏷Тема:</strong>
+                    <p>
+                        {% if message.theme == 'visa' %}Визовые вопросы
+                        {% elif message.theme == 'migration' %}Миграционный учёт
+                        {% elif message.theme == 'medical' %}Медицинское обслуживание
+                        {% elif message.theme == 'study' %}Учебный процесс
+                        {% elif message.theme == 'dormitory' %}Проживание
+                        {% else %}Другое{% endif %}
+                    </p>
+                    <hr>
+                    <strong>📄 Сообщение:</strong>
+                    <p>{{ message.message|linebreaksbr }}</p>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <label> Ваш ответ:</label>
+                    <textarea name="reply" rows="6" placeholder="Напишите ответ студенту..." required></textarea>
+                    <br>
+                    <button type="submit">Отправить ответ</button>
+                </form>
+
+                <a href="{% url 'employee_messages' %}" class="back-link">← Назад к списку сообщений</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

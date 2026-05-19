@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование визы</title>
+    <link rel="stylesheet" href="{% static 'international_students/css/visa_editor_edit.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h1>Редактирование визы</h1>
+            </div>
+            <div class="card-body">
+                <div class="student-info">
+                    <p><strong>Студент:</strong> {{ student.last_name }} {{ student.first_name }} {{ student.patronymic|default:"" }}</p>
+                    <p><strong>Email:</strong> {{ student.email }}</p>
+                    <p><strong>Группа:</strong> {{ student.group_name|default:"Не указана" }}</p>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="id_visa_expiry">Дата окончания визы</label>
+                        <input type="date" name="visa_expiry" id="id_visa_expiry"
+                               value="{{ form.visa_expiry.value|date:'Y-m-d' }}">
+                        {% if student.visa_expiry %}
+                            <div class="current-value">
+                                Текущее значение: {{ student.visa_expiry|date:"d.m.Y" }}
+                            </div>
+                        {% else %}
+                            <div class="current-value">Сейчас не указана</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="buttons">
+                        <button type="submit" class="btn-save">Сохранить</button>
+                        <a href="{% url 'visa_editor_list' %}" class="btn-cancel">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактор виз</title>
+    <link rel="stylesheet" href="{% static 'international_students/css/visa_editor_list.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Редактор виз</h1>
+            <p>Управление сроками действия виз студентов</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value">{{ students|length }}</div>
+                <div class="stat-label">Всего студентов</div>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Фамилия</th>
+                        <th>Имя</th>
+                        <th>Группа</th>
+                        <th>Окончание визы</th>
+                        <th>Статус</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td data-label="Фамилия">{{ student.last_name }}</td>
+                        <td data-label="Имя">{{ student.first_name }}</td>
+                        <td data-label="Группа">{{ student.group_name|default:"—" }}</td>
+                        <td data-label="Окончание визы">
+                            {% if student.visa_expiry %}
+                                {{ student.visa_expiry|date:"d.m.Y" }}
+                            {% else %}
+                                <span class="text-muted">Не указана</span>
+                            {% endif %}
+                        </td>
+                        <td data-label="Статус">
+                            {% if student.visa_expiry %}
+                                {% now "Y-m-d" as today %}
+                                {% if student.visa_expiry|date:"Y-m-d" < today %}
+                                    <span class="status-badge status-expired">Просрочена</span>
+                                {% elif student.visa_expiry|date:"Y-m-d" < today|add:"+30 days" %}
+                                    <span class="status-badge status-soon">Скоро истекает</span>
+                                {% else %}
+                                    <span class="status-badge status-ok">Действительна</span>
+                                {% endif %}
+                            {% else %}
+                                <span class="status-badge status-unknown">Не указана</span>
+                            {% endif %}
+                        </td>
+                        <td data-label="Действие">
+                            <a href="{% url 'visa_editor_edit' student.id %}" class="edit-btn">Редактировать</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty-state">Нет студентов</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'profile' %}" class="nav-link">Назад в профиль</a>
+            <a href="{% url 'main' %}" class="nav-link">На главную</a>
+            <a href="{% url 'logout' %}" class="nav-link logout">Выйти</a>
+        </div>
+    </div>
+</body>
+</html>

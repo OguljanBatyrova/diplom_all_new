@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в личный кабинет</title>
+    <link rel="stylesheet" href="{% static 'international_students/css/login.css' %}">
+</head>
+
+<body>
+
+    <div class="formForStudents">
+        <form method="post">
+            {% csrf_token %}
+            <h1>Вход в личный кабинет</h1>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <div class="inputInformation">
+                <input type="email" name="username" placeholder="Электронная почта" required>
+            </div>
+            <div class="inputInformation">
+                <input type="password" name="password" placeholder="Пароль" required>
+            </div>
+            <div class="remember">
+                <label><input type="checkbox" name="remember"> Запомнить меня</label>
+                <a href="#">Забыли пароль?</a>
+            </div>
+            <button type="submit">Войти</button>
+            <div class="register-link">
+                <p>Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>

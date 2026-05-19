@@ -1,0 +1,185 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'international_students/css/profile.css' %}">
+    <title>Личный кабинет</title>
+</head>
+
+<body>
+    {% if user.role == 'employee' %}
+        <div style="max-width: 1200px; margin: 0 auto; padding: 20px;">
+            <div style="background: linear-gradient(135deg, #0a2a44, #1a3a5c); color: white; padding: 25px; border-radius: 16px; margin-bottom: 25px;">
+                <h1 style="margin: 0 0 10px 0;"> Кабинет сотрудника</h1>
+                <p style="margin: 0; opacity: 0.9;">{{ user.get_full_name|default:user.email }}</p>
+            </div>
+
+            <div style="background: white; border-radius: 16px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                <h2 style="font-size: 18px; margin-bottom: 15px;">Сообщения от студентов</h2>
+                <p style="color: #666; margin-bottom: 15px;">Просмотр и ответ на сообщения</p>
+                <a href="{% url 'employee_messages' %}" style="display: inline-block; background: #1a73e8; color: white; padding: 10px 20px; text-decoration: none; border-radius: 8px;">
+                    Перейти к сообщениям →
+                </a>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <a href="{% url 'main' %}" style="color: #1a73e8; text-decoration: none; margin-right: 20px;"> На главную</a>
+                <a href="{% url 'logout' %}" style="color: #d93025; text-decoration: none;"> Выйти</a>
+            </div>
+        </div>
+
+    {% else %}
+        {# ========== ЛИЧНЫЙ КАБИНЕТ СТУДЕНТА ========== #}
+        <form id="mainStudentForm" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="allInformation">
+                <div class="soft-sidebar">
+                    <div class="photo_students">
+                        <label for="id_profile_photo" style="cursor: pointer; display: block; text-align: center;">
+                            {% if user.profile_photo %}
+                                <img src="{{ user.profile_photo.url }}" alt="Фото профиля" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto;">
+                            {% else %}
+                                <div style="width: 120px; height: 120px; border-radius: 50%; background: #f0f0f0; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: #999;">
+                                    Фото
+                                </div>
+                            {% endif %}
+
+                        </label>
+                        {{ form.profile_photo }}
+                    </div>
+                    <div class="links_students">
+                        <a href="#" class="active"><img src="{% static 'international_students/img/profiles.png' %}" alt="profile"> Профиль</a>
+                        <a href="#" onclick="document.getElementById('inbox-section').scrollIntoView({behavior: 'smooth'}); return false;">
+                            <img src="{% static 'international_students/img/входящие_соощения.png' %}" alt="inbox">
+                            Полученные сообщения
+                            {% if unread_count > 0 %}
+                                <span>{{ unread_count }}</span>
+                            {% endif %}
+                        </a>
+                        <a href="{% url 'main' %}"><img src="{% static 'international_students/img/выйти.png' %}" alt="home"> На главную</a>
+                        <a href="{% url 'logout' %}" class="exit" style="margin-top: 20px; color: red;"><img src="{% static 'international_students/img/выйти.png' %}" alt="logout"> Полный выход</a>
+                    </div>
+                </div>
+
+                <div class="main_Informations">
+                    <div class="header">
+                        <h1>Личный кабинет студента</h1>
+
+                    </div>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <p style="color: green;">{{ message }}</p>
+                        {% endfor %}
+                    {% endif %}
+
+                    <div class="input_card">
+                        <h2><img src="{% static 'international_students/img/profiles.png' %}" alt="user"> Информация о студенте</h2>
+                        <div class="soft-grid">
+                            <div class="input_field"><label>Фамилия</label>{{ form.last_name }}</div>
+                            <div class="input_field"><label>Имя</label>{{ form.first_name }}</div>
+                            <div class="input_field"><label>Отчество</label>{{ form.patronymic }}</div>
+                            <div class="input_field"><label>Дата рождения</label>{{ form.birth_date }}</div>
+                            <div class="input_field"><label>Телефон</label>{{ form.phone }}</div>
+                            <div class="input_field"><label>Email</label><input type="email" value="{{ user.email }}" disabled style="background:#f5f5f5"></div>
+                            <div class="input_field"><label>Страна</label>{{ form.country }}</div>
+                        </div>
+                    </div>
+
+                    <div class="input_card">
+                        <h2><img src="{% static 'international_students/img/паспорт.png' %}" alt="passport"> Паспортные данные</h2>
+                        <div class="soft-grid">
+                            <div class="input_field"><label>Серия и номер</label>{{ form.passport_serial }}</div>
+                            <div class="input_field"><label>Дата выдачи</label>{{ form.passport_issue_date }}</div>
+                            <div class="input_field"><label>Окончание паспорта</label>{{ form.passport_expiry }}</div>
+                            <div class="input_field">
+                                <label>Окончание визы</label>
+                                {% if user.role == 'student' %}
+                                    <input type="text" value="{{ user.visa_expiry|default:'' }}" disabled style="background:#f5f5f5">
+                                {% else %}
+                                    {{ form.visa_expiry }}
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input_card">
+                        <h2><img src="{% static 'international_students/img/студент_иконка.png' %}" alt="study"> Учебная информация</h2>
+                        <div class="soft-grid">
+                            <div class="input_field">
+                                <label>Группа</label>
+                                {% if user.role == 'student' %}
+                                    <input type="text" value="{{ user.group_name|default:'' }}" disabled style="background:#f5f5f5">
+                                {% else %}
+                                    {{ form.group_name }}
+                                {% endif %}
+                            </div>
+                            <div class="input_field"><label>Студенческий билет</label>{{ form.student_id }}</div>
+                            <div class="input_field fullwidth">
+                                <label>Факультет</label>{{ form.faculty }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== БЛОК ПОЛУЧЕННЫХ СООБЩЕНИЙ ========== -->
+                    <div class="input_card" id="inbox-section">
+                        <h2>
+                            <img src="{% static 'international_students/img/входящие_соощения.png' %}" alt="inbox">
+                            Полученные сообщения и ответы
+                        </h2>
+
+                        {% if student_messages %}
+                            {% for msg in student_messages %}
+                            <div class="message-item" style="border: 1px solid #ddd; margin: 15px 0; padding: 15px; border-radius: 8px; {% if not msg.is_read and msg.reply %}background: #e8f4ff;{% endif %}">
+                                <div style="font-size: 12px; color: #666; margin-bottom: 10px; display: flex; justify-content: space-between; flex-wrap: wrap;">
+                                    <span> {{ msg.created_at|date:"d.m.Y H:i" }}</span>
+                                    <span>Кому: {{ msg.employee.full_name }}</span>
+                                    <span>
+                                        {% if msg.theme == 'visa' %}Визовые вопросы
+                                        {% elif msg.theme == 'migration' %}Миграционный учёт
+                                        {% elif msg.theme == 'medical' %}Медицинское обслуживание
+                                        {% elif msg.theme == 'study' %}Учебный процесс
+                                        {% elif msg.theme == 'dormitory' %}Проживание
+                                        {% else %}Другое{% endif %}
+                                    </span>
+                                </div>
+
+                                <div style="background: #f9f9f9; padding: 12px; border-radius: 8px; margin-bottom: 10px;">
+                                    <strong>Ваше сообщение:</strong>
+                                    <p style="margin-top: 8px; margin-bottom: 0;">{{ msg.message }}</p>
+                                </div>
+
+                                {% if msg.reply %}
+                                    <div style="background: #e8f4ff; padding: 12px; border-radius: 8px;">
+                                        <strong>Ответ сотрудника:</strong>
+                                        <p style="margin-top: 8px; margin-bottom: 8px;">{{ msg.reply }}</p>
+                                        <div style="font-size: 11px; color: #666;">{{ msg.reply_date|date:"d.m.Y H:i" }}</div>
+                                    </div>
+                                {% else %}
+                                    <div style="color: #999; font-style: italic; padding: 10px 0;">
+                                         Ответа пока нет
+                                    </div>
+                                {% endif %}
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div style="text-align: center; padding: 40px; color: #999;">
+                                 У вас пока нет отправленных сообщений
+                            </div>
+                        {% endif %}
+                    </div>
+                    <!-- ========== КОНЕЦ БЛОКА СООБЩЕНИЙ ========== -->
+
+                    <div class="soft-actions">
+                        <button type="reset" class="btn-soft secondary">Отмена</button>
+                        <button type="submit" class="btn-soft primary">Сохранить</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    {% endif %}
+</body>
+</html>
